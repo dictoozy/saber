@@ -1,0 +1,22 @@
+{
+  "name": "saber-agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@farcaster/core": "^0.18.10",
+    "@farcaster/hub-nodejs": "^0.15.10",
+    "agent-twitter-client": "^0.0.18",
+    "ethers": "^6.16.0",
+    "puppeteer-core": "^24.37.2",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "solc": "^0.8.33"
+  }
+}
