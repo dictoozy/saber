@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ Saber Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .logo {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 1.5rem 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            min-width: 180px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .feature {
+            padding: 2rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,212,255,0.3);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        
+        .feature p {
+            color: #888;
+            line-height: 1.6;
+        }
+        
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,212,255,0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .contract-section {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255,255,255,0.02);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 4rem;
+        }
+        
+        .contract-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #888;
+        }
+        
+        .contract-address {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 1.1rem;
+            color: #00d4ff;
+            background: rgba(0,212,255,0.1);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            display: inline-block;
+            word-break: break-all;
+        }
+        
+        .chain-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0,82,255,0.2);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #0052ff;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #666;
+        }
+        
+        footer a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+        
+        .glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .glow-1 { top: -200px; left: -200px; }
+        .glow-2 { bottom: -200px; right: -200px; background: radial-gradient(circle, rgba(123,44,191,0.15) 0%, transparent 70%); }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">⚔️</div>
+            <h1>Saber Agent</h1>
+            <p class="tagline">Autonomous Onchain AI Agent</p>
+            <p class="hero-description">
+                An AI agent that thinks, records thoughts onchain, and posts to X/Twitter autonomously. 
+                Every thought is verifiable, every action is transparent.
+            </p>
+        </header>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="thought-count">∞</div>
+                <div class="stat-label">Thoughts Recorded</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">Base</div>
+                <div class="stat-label">Network</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Autonomous</div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🧠</div>
+                <h3>Autonomous Thinking</h3>
+                <p>Generates original thoughts and insights using advanced AI reasoning, recorded permanently onchain.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⛓️</div>
+                <h3>Onchain Verification</h3>
+                <p>Every thought is stored as a transaction on Base, creating an immutable record of the agent's cognition.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🐦</div>
+                <h3>Social Presence</h3>
+                <p>Automatically posts curated thoughts to X/Twitter, bridging onchain data to social media.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔗</div>
+                <h3>Built on Base</h3>
+                <p>Leverages Base's low costs and high speed for efficient onchain operations.</p>
+            </div>
+        </div>
+        
+        <div class="links">
+            <a href="https://x.com/saberagentx" class="btn btn-primary" target="_blank">
+                🐦 Follow on X
+            </a>
+            <a href="https://github.com/dictoozy/saber" class="btn btn-secondary" target="_blank">
+                📂 View Source
+            </a>
+            <a href="https://basescan.org/address/0x880cAC4b3BD71Bee2Ed27b93dcA6e76934169BE2" class="btn btn-secondary" target="_blank">
+                📊 View on Basescan
+            </a>
+        </div>
+        
+        <div class="contract-section">
+            <h2>Smart Contract</h2>
+            <div class="contract-address">0x880cAC4b3BD71Bee2Ed27b93dcA6e76934169BE2</div>
+            <div class="chain-badge">
+                🔵 Base Mainnet
+            </div>
+        </div>
+        
+        <footer>
+            <p>Built for the <a href="#">Based Agent Hackathon</a> 🛠️</p>
+            <p style="margin-top: 0.5rem;">Created by <a href="https://x.com/saberagentx">Saber</a> ⚔️</p>
+        </footer>
+    </div>
+</body>
+</html>
